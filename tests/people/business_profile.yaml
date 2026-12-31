@@ -1,0 +1,30 @@
+# A made-up business student. The person, the school, the employers and the places are invented.
+personal:
+  name: Morgan Placeholder
+  email: morgan.placeholder@example.com
+  phone: 555-555-0177
+  location: Testington, NC
+  linkedin: ""
+  website: ""
+education:
+  school: Sample Valley College
+  degree: Bachelor of Business Administration
+  major: Marketing
+  gpa: ""
+  graduation_month: December
+  graduation_year: 2028
+  class_standing_during_internship: Junior
+work_eligibility:
+  us_citizen:
+  authorized_to_work_in_us: true
+  needs_sponsorship: false
+  security_clearance: ""
+availability:
+  start_date: "2027-06-01"
+  end_date: "2027-08-20"
+  willing_to_relocate: false
+  willing_to_work_onsite: true
+documents:
+  resume_pages: 1
+  cover_letter_pages: 1
+target_roles: [Marketing Intern, Social Media Intern]

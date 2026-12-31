@@ -1,0 +1,5 @@
+requests>=2.31
+PyYAML>=6.0
+pypdf>=4.0
+PySide6-Essentials>=6.8   # the desktop app
+keyring>=25.0             # an optional API key, in Windows Credential Manager

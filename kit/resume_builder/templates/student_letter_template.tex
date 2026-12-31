@@ -1,0 +1,31 @@
+% Student cover letter: letter paper, one page. Replace every [BRACKET]; delete a line there is no fact for.
+\documentclass[11pt,letterpaper,roman]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{black}
+\usepackage[scale=0.79]{geometry}
+\usepackage{lmodern,ragged2e}
+\usepackage[version=4]{mhchem}
+\renewcommand*{\makeletterclosing}{\par\vspace{2ex}\closingname\par}
+
+\name{[FIRST]}{[LAST]}
+\address{[CITY, STATE]}
+\phone[mobile]{[PHONE]}
+\email{[EMAIL]}
+
+\begin{document}
+
+\recipient{[ROLE TITLE]}{[COMPANY]\\{[CITY, STATE]}}
+\date{\today}
+\opening{Dear Hiring Team,}
+\makelettertitle
+
+\begin{justify}
+[PARAGRAPHS, with a blank line between them]
+\end{justify}
+
+\vspace{0.3cm}
+{Sincerely,\\
+{[NAME]}\\
+{[MAJOR]} student, [SCHOOL]}
+
+\end{document}

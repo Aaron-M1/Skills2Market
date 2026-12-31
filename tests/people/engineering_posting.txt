@@ -1,0 +1,28 @@
+Mechanical Engineering Intern, Summer 2027
+Fictional Harbor Pumps (a made-up company), Sampleport, OH. On site.
+
+Fictional Harbor Pumps builds centrifugal pumps for town water systems and small farms. We design, machine, assemble and test every pump in one building in Sampleport, so an intern sees a part go from drawing to test stand in the same week. Last year we shipped 2,300 pumps.
+
+What you will do
+- Support two product engineers who are redesigning the bearing housing on our mid-size pump line.
+- Create and update SolidWorks models and detailed drawings, including tolerances, for machined and cast parts.
+- Set up and run pump performance tests, record flow and pressure data, and compare the results with the design curve.
+- Work with machinists and assemblers on the shop floor to find out why a part is hard to make, and suggest a change.
+- Write short test reports and update assembly work instructions.
+
+What we are looking for
+- Currently pursuing a bachelor's degree in Mechanical Engineering or a related field.
+- Will have finished at least two years of college by June 2027.
+- Experience with SolidWorks or a similar CAD tool, from a class, a team or a job.
+- Coursework in fluid mechanics and mechanics of materials.
+- Comfortable using hand tools and measuring with calipers and micrometers.
+- Clear writing, and the habit of asking questions early.
+- Legally able to work in the U.S. on the start date.
+
+Nice to have
+- Finite element analysis experience.
+- Time in a machine shop.
+- Python or MATLAB for data analysis.
+- Familiarity with GD&T.
+
+The internship runs 11 weeks, from June 1 to August 13, 2027. Pay is $24 an hour. At the end, each intern presents one finished project to the whole shop. Please send a resume and a cover letter that tells us about something you built or fixed that did not work the first time.

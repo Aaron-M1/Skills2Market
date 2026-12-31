@@ -1,0 +1,55 @@
+% Student resume: letter paper, one page by default. Uses resume.cls.
+% Replace every [BRACKET]. Delete any line, entry or section the candidate has nothing for.
+% Section order may change to put the strongest evidence for the posting first, but Education stays near the top.
+\documentclass{resume}
+\usepackage[letterpaper,margin=0.5in]{geometry}
+\usepackage{xcolor}
+\usepackage[version=4]{mhchem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\name{[NAME]}
+\address{[CITY, STATE] \\ [PHONE] \\ \href{mailto:[EMAIL]}{[EMAIL]} \\ \href{https://[LINKEDIN]}{[LINKEDIN]} \\ \href{https://[WEBSITE]}{[WEBSITE]}}
+% One line that says who the candidate is for this posting, such as: Accounting student $\vert$ Tax filing volunteer
+\address{[TAGLINE]}
+
+\begin{document}
+
+\begin{rSection}{Education}
+\textbf{[SCHOOL]} \hfill Expected [MONTH YEAR]\\
+{[DEGREE] in [MAJOR]} \hfill GPA: [GPA]\\
+\textbf{Relevant coursework:} [COURSES ON RECORD THAT FIT THE POSTING]
+\end{rSection}
+
+\begin{rSection}{Experience}
+\begin{rSubsection}{[ROLE]}{[Mon YYYY -- Mon YYYY]}{[EMPLOYER], [CITY, STATE]}{}
+\item {[BULLET]}
+\item {[BULLET]}
+\end{rSubsection}
+\end{rSection}
+
+\begin{rSection}{Projects}
+\begin{rSubsection}{[PROJECT]}{[DATES]}{[COURSE, CLUB OR PERSONAL]}{}
+\item {[BULLET]}
+\end{rSubsection}
+\end{rSection}
+
+\begin{rSection}{Leadership and Activities}
+\begin{rSubsection}{[ROLE], [ORGANIZATION]}{[DATES]}{}{}
+\item {[BULLET]}
+\end{rSubsection}
+\end{rSection}
+
+\begin{rSection}{Honors and Awards}
+\textbf{[AWARD]}, [WHO GAVE IT] ([YEAR])
+\end{rSection}
+
+\begin{rSection}{Skills}
+\textbf{[GROUP]:} [SKILLS]\\
+\textbf{[GROUP]:} [SKILLS]
+\end{rSection}
+
+\end{document}

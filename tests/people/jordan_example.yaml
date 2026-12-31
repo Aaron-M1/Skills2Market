@@ -1,0 +1,26 @@
+# A made-up student. Nobody in this folder is real.
+personal:
+  name: Jordan Example
+  email: jordan@example.com
+  phone: 555-555-0100
+  location: Springfield, IL
+education:
+  school: State University
+  degree: Bachelor of Science
+  major: Data Science
+  gpa: "3.6"
+  graduation_month: May
+  graduation_year: 2030
+  class_standing_during_internship: Sophomore
+work_eligibility:
+  us_citizen: true
+  authorized_to_work_in_us: true
+  needs_sponsorship: false
+availability:
+  start_date: "2027-06-01"
+  end_date: "2027-08-20"
+  willing_to_relocate: true
+documents:
+  resume_pages: 1
+  cover_letter_pages: 1
+target_roles: [Data Science Intern, Backend Engineering Intern]

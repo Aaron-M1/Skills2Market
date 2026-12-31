@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.log
+*.aux
+*.out
+
+# Personal files never belong here: the app keeps them in %LOCALAPPDATA%\Skills2Market
+*.pdf
+*.docx
+.env
+profile.yaml
+answers.yaml
+/state/
+/output/
+/kit/output/*
+/kit/JDs/*
+/kit/knowledge_base/papers/*
+/kit/knowledge_base/notes/*
+
+# Made-up examples that ship with the kit
+!/kit/output/.gitkeep
+!/kit/JDs/example_jd.txt
+!/kit/knowledge_base/papers/.gitkeep
+!/kit/knowledge_base/notes/.gitkeep
+!/kit/resume_builder/examples/output/
+!/kit/resume_builder/examples/example_resume.pdf
+!/kit/resume_builder/examples/example_cover_letter.pdf

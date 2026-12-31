@@ -1,0 +1,30 @@
+# A made-up engineering student. The person, the school, the employers and the places are invented.
+personal:
+  name: Robin Sampleton
+  email: robin.sampleton@example.com
+  phone: 555-555-0142
+  location: Exampleville, OH
+  linkedin: ""
+  website: ""
+education:
+  school: Example State University
+  degree: Bachelor of Science
+  major: Mechanical Engineering
+  gpa: "3.4"
+  graduation_month: May
+  graduation_year: 2029
+  class_standing_during_internship: Junior
+work_eligibility:
+  us_citizen: true
+  authorized_to_work_in_us: true
+  needs_sponsorship: false
+  security_clearance: ""
+availability:
+  start_date: "2027-05-24"
+  end_date: "2027-08-13"
+  willing_to_relocate: true
+  willing_to_work_onsite: true
+documents:
+  resume_pages: 1
+  cover_letter_pages: 1
+target_roles: [Mechanical Engineering Intern, Manufacturing Intern]

@@ -1,0 +1,60 @@
+name: Report a bug
+description: Something broke, or didn't do what it said
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Anyone can read what you post.**
+
+        Don't include your resume or cover letter, your name, email, phone number or address, or files from your data folder.
+        Look at every screenshot and error message first: file paths often contain your name.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include any message the app showed. Replace names in file paths with "me".
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do just before?
+      placeholder: |
+        1. Opened the Jobs page
+        2. Pressed Find listings
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where was it?
+      options:
+        - Installing or opening the app
+        - Adding my information
+        - Finding jobs
+        - Making documents
+        - Questions
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version of Skills2Market?
+      description: The name of the zip file you downloaded.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 10 or 11?
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before you post
+      options:
+        - label: I checked my text and screenshots. They have no resume, personal details or passwords in them.
+          required: true

@@ -1,0 +1,100 @@
+# The settings Skills2Market ships with. Don't edit this file: change them in the app's Settings page, or
+# put your own values in %LOCALAPPDATA%\Skills2Market\settings.yaml, which is laid over this one.
+
+# The internship season to look for.
+term: Summer 2027
+
+# Auto create: make a resume and cover letter for new matches without asking, best fit first.
+auto_create: false
+# The most packages Auto create makes in a day. Jobs you pick yourself aren't limited.
+packages_per_day: 10
+# Packages made at the same time. More is faster and reaches your Claude plan's limit sooner.
+packages_at_once: 3
+
+# Listings older than this many days are ignored.
+max_age_days: 45
+
+# Where your skills, gaps and target roles are read from:
+#   rules  = code reads the kit's skills_taxonomy.md and config.md, and your profile.yaml (no Claude use)
+#   claude = Claude reads your whole knowledge base (one call each time it changes)
+profile_source: rules
+
+# How fit is scored:
+#   rules  = keywords compared with your knowledge base (no Claude use)
+#   hybrid = rules for everything, then Claude scores the best `hybrid_top` again
+#   claude = Claude scores every posting, 10 at a time
+fit_scoring: rules
+hybrid_top: 10
+# New postings scored in one search, the best keyword matches first. Scores are kept.
+fit_scoring_per_run: 60
+
+# The rules scorer. Points add up to the 0 to 100 fit score.
+fit_rules:
+  weights: {base: 25, title: 30, skills: 30, keywords: 10, preferred: 10, gap: 4}
+  skills_for_full: 6      # your skills found in a posting for full skill points
+  preferred: []           # words that earn the "preferred" points, such as [analytics, healthcare]
+
+# Listings that score below this (out of 100) are left out.
+min_fit: 60
+# Auto create still builds for a posting that asks for a higher class standing when fit is at least this.
+strong_fit: 85
+
+# How many times the reviewer scores one package: 1, or 2 to score it again after its fixes.
+score_loop:
+  max_passes: 2
+
+# When your Claude plan's usage runs out, wait and try again.
+usage_limit:
+  retry_minutes: 15
+  max_wait_hours: 6
+
+# Claude Code. An empty model means your Claude Code default.
+claude:
+  command: claude
+  model: ""               # writes and edits the documents
+  critique_model: opus    # scores them
+  light_model: haiku      # small lookups
+  form_model: sonnet      # reads what you add to your profile
+  timeout_minutes: 40
+
+# A first, free filter on job titles. Empty include_keywords = every internship.
+include_keywords: []
+exclude_keywords: [phd, postdoc]
+
+# Where to look. `python -m skills2market sources check` tests every entry.
+sources:
+  github_lists:           # internship lists kept by volunteers (JSON)
+    - https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json
+  greenhouse:             # boards.greenhouse.io/<token>
+    - {company: Airbnb, token: airbnb}
+    - {company: Asana, token: asana}
+    - {company: Cloudflare, token: cloudflare}
+    - {company: Coinbase, token: coinbase}
+    - {company: Databricks, token: databricks}
+    - {company: Datadog, token: datadog}
+    - {company: DoorDash, token: doordashusa}
+    - {company: Duolingo, token: duolingo}
+    - {company: Epic Games, token: epicgames}
+    - {company: Figma, token: figma}
+    - {company: Instacart, token: instacart}
+    - {company: Lyft, token: lyft}
+    - {company: MongoDB, token: mongodb}
+    - {company: Pinterest, token: pinterest}
+    - {company: Robinhood, token: robinhood}
+    - {company: Roblox, token: roblox}
+    - {company: Stripe, token: stripe}
+    - {company: Verkada, token: verkada}
+  lever:                  # jobs.lever.co/<site>
+    - {company: Match Group, site: matchgroup}
+    - {company: Palantir, site: palantir}
+    - {company: Zoox, site: zoox}
+  ashby:                  # jobs.ashbyhq.com/<org>
+    - {company: Notion, org: notion}
+    - {company: Ramp, org: ramp}
+  workday:                # https://<tenant>.<wd>.myworkdayjobs.com/<site>
+    - {company: Mastercard, url: "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"}
+    - {company: NVIDIA, url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}
+    - {company: Procter & Gamble, url: "https://pg.wd5.myworkdayjobs.com/1000"}
+    - {company: PwC, url: "https://pwc.wd3.myworkdayjobs.com/US_Entry_Level_Careers"}
+    - {company: Salesforce, url: "https://salesforce.wd12.myworkdayjobs.com/Futureforce_Internships"}
+    - {company: Target, url: "https://target.wd5.myworkdayjobs.com/targetcareers"}

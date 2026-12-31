@@ -1,0 +1,17 @@
+# A made-up student who has a resume and a cover letter. Nobody in this folder is real.
+personal.name: Riley Sample
+personal.email: riley@example.com
+personal.phone: 555-555-0111
+personal.location: Springfield, IL
+education.school: State University
+education.degree: Bachelor of Business Administration
+education.major: Marketing
+education.gpa: "3.4"
+education.graduation_month: May
+education.graduation_year: "2029"
+education.class_standing_during_internship: Sophomore
+work_eligibility.authorized_to_work_in_us: "Yes"
+work_eligibility.needs_sponsorship: "No"
+target_roles: Marketing Intern, Social Media Intern
+availability.preferred_locations: Chicago, Remote
+availability.start_date: "2027-06-01"

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Send feedback or an idea
+    url: https://docs.google.com/forms/d/e/1FAIpQLSf1cDVt-uKEhbN5EISsYrxiVjrVs4EzRQ8d_LXSHt45ssGJQA/viewform
+    about: A short, optional form. No account needed.
+  - name: Report a security problem privately
+    url: https://github.com/Aaron-M1/Skills2Market/security/advisories/new
+    about: Please don't describe security problems in a public issue.

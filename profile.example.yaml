@@ -1,0 +1,39 @@
+# About you. The app reads this file from %LOCALAPPDATA%\Skills2Market\profile.yaml, not from here.
+# It stays on your PC, except for the parts sent to Claude under your own account to write your documents.
+# Leave a value empty when you don't know it. Nothing here is guessed for you.
+
+personal:
+  name: ""                  # as it should appear on your resume
+  email: ""
+  phone: ""
+  location: ""              # "City, ST"
+  linkedin: ""
+  website: ""
+
+education:
+  school: ""
+  degree: ""                # "Bachelor of Science"
+  major: ""
+  gpa: ""
+  graduation_month: ""      # "May"
+  graduation_year:          # 2029
+  class_standing_during_internship: ""     # Freshman | Sophomore | Junior | Senior | Graduate
+
+work_eligibility:
+  us_citizen:               # true | false
+  authorized_to_work_in_us:
+  needs_sponsorship:
+  security_clearance: ""    # leave empty when you hold none
+
+availability:
+  start_date: ""            # "2027-06-01"
+  end_date: ""
+  preferred_locations: []   # ["Chicago", "Remote"]
+  willing_to_relocate:
+  willing_to_work_onsite:
+
+documents:
+  resume_pages: 1
+  cover_letter_pages: 1
+
+target_roles: []            # ["Marketing Intern", "Data Analyst Intern"], best fit first
