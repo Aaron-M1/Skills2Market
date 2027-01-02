@@ -7,12 +7,12 @@ each time the KB changes).
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 from pathlib import Path
 
 from skills2market import claude
 from skills2market.config import PROFILE_FILE, Candidate, ensure_state_dir
+from skills2market.store import read_json, write_json
 
 KB_GLOBS = ["config.md", "knowledge_base/**/*.md", "resume_builder/experience/*.md",
             "resume_builder/bundles/*.md", "resume_builder/support/skills_taxonomy.md"]
@@ -127,7 +127,7 @@ def load_or_build(settings, force: bool = False) -> dict:
     fp = kb_fingerprint(kit)
     source = str(settings.get("profile_source", "rules")).lower()
     if path.exists() and not force:
-        cached = json.loads(path.read_text(encoding="utf-8"))
+        cached = read_json(path, {})
         if cached.get("_fingerprint") == fp and cached.get("_term") == settings.term \
                 and cached.get("_source") == source:
             return cached
@@ -142,5 +142,5 @@ def load_or_build(settings, force: bool = False) -> dict:
     prof["_source"] = source
     prof["_fingerprint"] = fp
     prof["_term"] = settings.term
-    path.write_text(json.dumps(prof, indent=2), encoding="utf-8")
+    write_json(path, prof)
     return prof

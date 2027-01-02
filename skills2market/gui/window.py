@@ -307,6 +307,8 @@ class MainWindow(QMainWindow):
             lead.append("Paused: nothing new will start until you press Resume")
         if s.get("limit_until"):
             lead.append(f"Claude usage limit reached, carrying on at {when(s['limit_until'])}")
+        if s.get("idle_note"):
+            lead.append(s["idle_note"])
         if not lead and not running:
             return "Nothing is running."
         return "  ·  ".join(lead + ([running] if running else []))

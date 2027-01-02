@@ -36,7 +36,7 @@ def now() -> str:
 def write_json(path: Path, data) -> None:
     """Write through a temporary file, so a crash can't leave half a file behind."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}-{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     for attempt in range(6):
         try:

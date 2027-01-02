@@ -196,6 +196,51 @@ def test_damaged_state_file_is_kept_aside(tmp_path):
     assert (tmp_path / "q.json.bad").read_text(encoding="utf-8") == "[{"
 
 
+def test_a_damaged_fit_cache_does_not_stop_the_search(tmp_path, monkeypatch):
+    from skills2market import pipeline
+    monkeypatch.setattr(pipeline, "ensure_state_dir", lambda: tmp_path)
+    (tmp_path / "fit_cache.json").write_text('{"a": {}}}', encoding="utf-8")      # two writers at once left this
+    assert pipeline._fit_cache() == {}
+    pipeline._save_fit_cache({"b": {"fit": 70}})
+    assert pipeline._fit_cache() == {"b": {"fit": 70}}
+
+
+def test_a_failed_search_is_shown_until_one_works(e, monkeypatch):
+    from skills2market import pipeline
+    (eng.ensure_state_dir() / "app").mkdir(exist_ok=True)
+    e.auto_create = True
+
+    def boom(*a):
+        raise RuntimeError("no network")
+    monkeypatch.setattr(pipeline, "discover", boom)
+    e._discover()
+    note = e.status()["idle_note"]
+    assert "failed" in note and "no network" in note and "tries again" in note
+    monkeypatch.setattr(pipeline, "discover", lambda *a: [])
+    e._discover()
+    assert "no new matches" in e.status()["idle_note"]
+    add(e, "Acme", stage="found")
+    assert e.status()["idle_note"] == ""
+
+
+def test_an_outage_does_not_use_up_the_whole_queue(e, monkeypatch):
+    from skills2market import builder
+
+    def build(*a):
+        raise RuntimeError("no network")
+    monkeypatch.setattr(builder, "build", build)
+    e.settings.raw["packages_at_once"] = 1
+    keys = [add(e, f"Company {n}", stage="found") for n in range(6)]
+    e.start()
+    e.create(keys)
+    time.sleep(6)
+    stages = [e.jobs.get(k).stage for k in keys]
+    assert stages.count("failed") <= 1 and stages.count("queued") >= 5
+    assert "in a row failed" in e.status()["idle_note"]
+    e.unpause()
+    assert e.status()["idle_note"] == ""
+
+
 def finished_questions(e, tmp_path, company="Acme", stage="ready", **kw):
     """A job with documents, one answered document question and one open."""
     session = tmp_path / "kit" / "output" / company / "session_x.md"

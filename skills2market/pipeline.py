@@ -2,22 +2,22 @@
 from __future__ import annotations
 
 import csv
-import json
 
 from skills2market import profile, rank, sources
 from skills2market.config import Settings, ensure_state_dir
 from skills2market.models import Listing
 from skills2market.sources.enrich import fill_description, posting_status
+from skills2market.store import read_json, write_json
 from skills2market.tracker import Tracker
 
 
 def _fit_cache() -> dict:
-    p = ensure_state_dir() / "fit_cache.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    """A damaged cache only costs scoring again, so it must never stop a search."""
+    return read_json(ensure_state_dir() / "fit_cache.json", {})
 
 
 def _save_fit_cache(cache: dict) -> None:
-    (ensure_state_dir() / "fit_cache.json").write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    write_json(ensure_state_dir() / "fit_cache.json", cache)
 
 
 def discover(settings: Settings, tracker: Tracker, progress=print, max_score: int | None = None) -> list[Listing]:
@@ -89,8 +89,7 @@ def _write_shortlist(short: list[Listing]) -> None:
         for j in short:
             w.writerow([f"{j.fit:.0f}", j.company, j.title, j.location,
                         j.posted_at.date().isoformat() if j.posted_at else "", j.ats, j.url, j.fit_reason])
-    (ensure_state_dir() / "shortlist.json").write_text(
-        json.dumps([j.to_dict() for j in short], indent=1), encoding="utf-8")
+    write_json(ensure_state_dir() / "shortlist.json", [j.to_dict() for j in short])
 
 
 def recheck(tracker: Tracker, progress=print) -> list[tuple[dict, str]]:

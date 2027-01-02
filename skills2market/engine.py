@@ -27,6 +27,8 @@ log = logging.getLogger(__name__)
 
 AUTO_DISCOVER_RETRY = timedelta(minutes=30)
 LIMIT_RETRY_MIN = 20
+FAILS_BEFORE_REST = 3    # builds failing in a row: the network or Claude is down, not one job
+REST = timedelta(minutes=30)
 SETTING_KEYS = {"term", "packages_at_once", "packages_per_day", "min_fit", "scoring_weights"}
 
 
@@ -44,6 +46,10 @@ class Engine:
         self._retried: set[str] = set()
         self._picked_by_auto: set[str] = set()  # chosen by Auto create, not by the candidate
         self._discovering = False
+        self._discover_failed: datetime | None = None
+        self._discover_error = ""
+        self._fails_in_a_row = 0
+        self._rest_until: datetime | None = None
         self._limit_until: datetime | None = None
         self._paused = False
         self._quit = threading.Event()
@@ -84,7 +90,28 @@ class Engine:
             return {"discovering": self._discovering, "building": list(self._builds),
                     "built_today": self._built_today(), "cap": self._per_day(), "paused": self._paused,
                     "limit_until": until.strftime("%I:%M %p").lstrip("0") if until else "",
-                    "token_usage": self.hub.token_usage}
+                    "token_usage": self.hub.token_usage, "idle_note": self._idle_note()}
+
+    def _idle_note(self) -> str:
+        """Why nothing is being made, other than a usage limit or a pause, and when it is tried again."""
+        def clock(t: datetime) -> str:
+            return t.strftime("%I:%M %p").lstrip("0")
+        if rest := self._rest_until:
+            return f"{FAILS_BEFORE_REST} packages in a row failed, so new ones wait until {clock(rest)}."
+        if self._discovering:
+            return ""
+        if failed := self._discover_failed:
+            again = f" Auto create tries again at {clock(failed + AUTO_DISCOVER_RETRY)}." if self.auto_create else ""
+            return f"Finding listings failed at {clock(failed)}: {self._discover_error}.{again}"
+        if not self.auto_create or self.jobs.in_stage("queued", "building"):
+            return ""
+        if self._built_today() >= self._per_day():
+            return f"Auto create has made today's {self._per_day()} packages. It carries on tomorrow"
+        last = self._last_discover()
+        if last and not self.jobs.in_stage("found"):
+            return ("Auto create has no new matches to work on. "
+                    f"It searches again at {clock(max(last + AUTO_DISCOVER_RETRY, datetime.now()))}")
+        return ""
 
     # ---------- lifecycle ----------
 
@@ -176,15 +203,18 @@ class Engine:
             short = discover(self.settings, tracker, lambda m: self._log(str(m).strip()))
             self._log(f"{self._add_found(short)} new matches.")
             (ensure_state_dir() / "app" / "last_discover.txt").write_text(datetime.now().isoformat(), encoding="utf-8")
-            self._find_platforms()
+            self._discover_failed = None
         except Exception as e:
             log.exception("discover failed")
+            self._discover_error = str(e)[:200].rstrip(".")
             self._discover_failed = datetime.now()
             self._log(f"Finding listings failed: {e}")
         finally:
             with self._lock:
                 self._discovering = False
             self.hub.emit("status")
+        if not self._discover_failed:
+            self._find_platforms()
 
     def _find_platforms(self) -> None:
         """Follow the lists' short links, so each job can show the platform its application is on."""
@@ -333,7 +363,7 @@ class Engine:
 
     def unpause(self) -> None:
         self._paused = False
-        self._limit_until = None
+        self._limit_until = self._rest_until = None
         self.hub.emit("status")
 
     def recheck(self) -> None:
@@ -365,6 +395,8 @@ class Engine:
         with self._lock:
             if self._limit_until and datetime.now() >= self._limit_until:
                 self._limit_until = None
+            if self._rest_until and datetime.now() >= self._rest_until:
+                self._rest_until = None
             busy = bool(self._builds or self._discovering)
             idle = self._paused or self._limit_until is not None
         self._keep_awake(busy)
@@ -373,7 +405,7 @@ class Engine:
         if self.auto_create:
             self._auto_create()
         queued = sorted(self.jobs.in_stage("queued"), key=lambda r: -(r.listing.get("fit") or 0))
-        for r in queued:
+        for r in queued if self._rest_until is None else ():
             with self._lock:
                 if len(self._builds) >= int(self.settings.get("packages_at_once", 3)):
                     break
@@ -406,14 +438,18 @@ class Engine:
 
     def _discover_due(self) -> bool:
         """Refresh exhausted auto-create queues periodically, even after a recent manual search."""
-        failed = getattr(self, "_discover_failed", None)
+        failed = self._discover_failed
         if failed and datetime.now() - failed < AUTO_DISCOVER_RETRY:
             return False
+        last = self._last_discover()
+        return last is None or datetime.now() - last > AUTO_DISCOVER_RETRY
+
+    @staticmethod
+    def _last_discover() -> datetime | None:
         try:
-            last = datetime.fromisoformat((ensure_state_dir() / "app" / "last_discover.txt").read_text(encoding="utf-8"))
+            return datetime.fromisoformat((ensure_state_dir() / "app" / "last_discover.txt").read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return True
-        return datetime.now() - last > AUTO_DISCOVER_RETRY
+            return None
 
     # ---------- building ----------
 
@@ -431,6 +467,7 @@ class Engine:
                 self._stage(key, "skipped", why)
                 return
             pkg = builder.build(self.settings, rec, self.hub, self.questions, stop)
+            self._fails_in_a_row = 0
             if self.jobs.get(key).stage != "building":       # skipped, or applied by hand, meanwhile
                 return
             self._track(job, "generated", score=f"{pkg.score:.1f}" if pkg.score is not None else "",
@@ -466,6 +503,10 @@ class Engine:
             log.exception("build failed")
             if self.jobs.get(key).stage != "building":
                 return
+            with self._lock:
+                self._fails_in_a_row += 1
+                if self._fails_in_a_row >= FAILS_BEFORE_REST:
+                    self._fails_in_a_row, self._rest_until = 0, datetime.now() + REST
             again = key not in self._retried
             self._retried.add(key)
             if rec.regenerating and not again:
